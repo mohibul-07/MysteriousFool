@@ -10,6 +10,7 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
+#include "KindredSenseComponent.h"
 #include "MysteriousFools.h"
 
 AMysteriousFoolsCharacter::AMysteriousFoolsCharacter()
@@ -46,6 +47,9 @@ AMysteriousFoolsCharacter::AMysteriousFoolsCharacter()
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
 
+	// Create the Kindred Sense component
+	KindredSense = CreateDefaultSubobject<UKindredSenseComponent>(TEXT("KindredSense"));
+
 	// Note: The skeletal mesh and anim blueprint references on the Mesh component (inherited from Character) 
 	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
 }
@@ -65,6 +69,9 @@ void AMysteriousFoolsCharacter::SetupPlayerInputComponent(UInputComponent* Playe
 
 		// Looking
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AMysteriousFoolsCharacter::Look);
+
+		// Kindred Sense
+		KindredSense->SetupInput(PlayerInputComponent);
 	}
 	else
 	{
